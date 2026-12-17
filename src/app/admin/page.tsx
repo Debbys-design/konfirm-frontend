@@ -65,6 +65,19 @@ function VolumeChart({
         <circle key={i} cx={x} cy={y} r={3} fill="currentColor" />
       ))}
       <circle cx={last[0]} cy={last[1]} r={5} fill="currentColor" />
+      {points.map((p, i) => (
+        <text
+          key={p.date}
+          x={coords[i][0]}
+          y={height - 4}
+          textAnchor="middle"
+          fill="currentColor"
+          fillOpacity={0.6}
+          fontSize={11}
+        >
+          {dayLabel(p.date)}
+        </text>
+      ))}
     </svg>
   );
 }
